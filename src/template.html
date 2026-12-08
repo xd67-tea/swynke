@@ -190,8 +190,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--violet);outline-off
 .person .role{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--violet)}
 .person h3{font-size:24px}
 .person p{color:var(--w700);font-size:16px}
-.person.slot{background:transparent;border:1px dashed var(--w400)}
-.person.slot .av{background:transparent;border:1px dashed var(--w400);color:var(--w700);font-family:var(--mono);font-size:20px}
+.ph{position:relative;display:block;aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;background:var(--w200);margin-bottom:6px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:transform .4s ease}
+a.ph:hover img,a.ph:focus-visible img{transform:scale(1.03)}
+.ph .li{position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:6px;display:grid;place-items:center;background:var(--ink);color:var(--w50);font-family:var(--body);font-weight:700;font-size:17px;letter-spacing:-.02em;line-height:1}
+.ph.empty{display:grid;place-items:center;border:1px dashed var(--w400);background:transparent;color:var(--w700);font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.person .areas{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--forest);line-height:1.6}
 @media (max-width:860px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.people{grid-template-columns:minmax(0,1fr)}}
 
@@ -651,12 +655,9 @@ SwynkeLoops.defs.scattered = {
 <p class="lede" data-k="people-03">{{people-03}}</p>
 </div>
 <div class="people">
-<div class="person"><div aria-hidden="true" class="av">S</div><span class="role" data-k="people-04">{{people-04}}</span><h3 data-k="people-05">{{people-05}}</h3><p data-k="people-06">{{people-06}}</p><p data-k="people-07">{{people-07}}</p></div>
-<div class="person"><div aria-hidden="true" class="av">C</div><span class="role" data-k="people-08">{{people-08}}</span><h3 data-k="people-09">{{people-09}}</h3><p data-k="people-10">{{people-10}}</p><p data-k="people-11">{{people-11}}</p></div>
-<div class="person"><div aria-hidden="true" class="av">T</div><span class="role" data-k="people-12">{{people-12}}</span><h3 data-k="people-13">{{people-13}}</h3><p data-k="people-14">{{people-14}}</p></div>
-<div class="person slot"><div aria-hidden="true" class="av">+</div><span class="role" data-k="people-15">{{people-15}}</span><h3 data-k="people-16">{{people-16}}</h3><p data-k="people-17">{{people-17}}</p></div>
-<div class="person slot"><div aria-hidden="true" class="av">+</div><span class="role" data-k="people-18">{{people-18}}</span><h3 data-k="people-19">{{people-19}}</h3><p data-k="people-20">{{people-20}}</p></div>
-<div class="person slot"><div aria-hidden="true" class="av">+</div><span class="role" data-k="people-21">{{people-21}}</span><h3 data-k="people-22">{{people-22}}</h3><p data-k="people-23">{{people-23}}</p></div>
+<div class="person"><div aria-hidden="true" class="ph empty">Photo to come</div><span class="role" data-k="founder-1-role">{{founder-1-role}}</span><h3 data-k="founder-1-name">{{founder-1-name}}</h3><p class="areas" data-k="founder-1-areas">{{founder-1-areas}}</p><p data-k="founder-1-about">{{founder-1-about}}</p><p data-k="founder-1-bio">{{founder-1-bio}}</p></div>
+<div class="person"><div aria-hidden="true" class="ph empty">Photo to come</div><span class="role" data-k="founder-2-role">{{founder-2-role}}</span><h3 data-k="founder-2-name">{{founder-2-name}}</h3><p class="areas" data-k="founder-2-areas">{{founder-2-areas}}</p><p data-k="founder-2-about">{{founder-2-about}}</p><p data-k="founder-2-bio">{{founder-2-bio}}</p></div>
+<div class="person"><a class="ph" href="#" target="_blank" rel="noopener" aria-label="Tea Uglow on LinkedIn"><img src="img/tea.jpg" alt="Tea Uglow" width="640" height="640" loading="lazy"><span aria-hidden="true" class="li">in</span></a><span class="role" data-k="founder-3-role">{{founder-3-role}}</span><h3 data-k="founder-3-name">{{founder-3-name}}</h3><p class="areas" data-k="founder-3-areas">{{founder-3-areas}}</p><p data-k="founder-3-about">{{founder-3-about}}</p><p data-k="founder-3-bio">{{founder-3-bio}}</p></div>
 </div>
 </div>
 </section>
