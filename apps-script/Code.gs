@@ -31,6 +31,7 @@ function doGet() {
 /* ---------- called from the editor ---------- */
 
 function getState() {
+  try { syncLive_(); } catch (e) { /* GitHub unreachable: carry on with what the Sheet has */ }
   var sh = sheet_(SHEET_VERSIONS);
   var rows = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues() : [];
   if (!rows.length) throw new Error('No saved versions yet. Run setup() once from the script editor.');
@@ -79,10 +80,76 @@ function publishVersion(version) {
       'content.json': JSON.stringify(state.content, null, 1) + '\n'
     }, 'Publish site text from the editor (' + who + ')');
     sheet_(SHEET_PUBLISHED).appendRow([new Date(), who, state.version, commit.sha, commit.url]);
+    PropertiesService.getScriptProperties().setProperty('LIVE_SHA', commit.sha);
     return publicState_(getState());
   } finally {
     lock.releaseLock();
   }
+}
+
+/* ---------- live versions: preview and roll back ---------- */
+
+function listLive() {
+  // The last 15 versions of the live page, newest first, from the repo history.
+  var commits = gh_('get', '/commits?path=index.html&per_page=15&sha=' + branch_());
+  return commits.map(function (c, i) {
+    return { sha: c.sha, time: fmt_(c.commit.committer.date), by: c.commit.author.name, msg: c.commit.message.split('\n')[0], live: i === 0 };
+  });
+}
+
+function getLiveHtml(sha) {
+  // The page exactly as it was at that commit. <base> points images and video at the same commit.
+  var repo = PropertiesService.getScriptProperties().getProperty('GITHUB_REPO') || 'xd67-tea/swynke';
+  var html = fileAt_('index.html', sha);
+  var base = '<base href="https://cdn.jsdelivr.net/gh/' + repo + '@' + sha + '/">';
+  return html.replace(/<head>/i, '<head>' + base);
+}
+
+function rollbackLive(sha) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var html = fileAt_('index.html', sha);
+    var old = JSON.parse(fileAt_('content.json', sha));
+    var current = JSON.parse(githubGet_('content.json'));
+    // Keep text for any slots that didn't exist yet, so later edits still have it.
+    Object.keys(current).forEach(function (k) { if (!old.hasOwnProperty(k)) old[k] = current[k]; });
+    var who = user_() || 'someone';
+    var commit = commitFiles_({
+      'index.html': html,
+      'content.json': JSON.stringify(old, null, 1) + '\n'
+    }, 'Roll back the live site to ' + sha.slice(0, 7) + ' (' + who + ', from the editor)');
+    PropertiesService.getScriptProperties().setProperty('LIVE_SHA', commit.sha);
+    appendVersion_(old, 'Rolled back to the live version from ' + sha.slice(0, 7));
+    var st = getState();
+    sheet_(SHEET_PUBLISHED).appendRow([new Date(), who, st.version, commit.sha, commit.url]);
+    return publicState_(getState());
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function syncLive_() {
+  // If the live text was changed outside the editor (for example by Claude), save it as
+  // the newest version so the editor starts from what's live. Checked at most once a minute.
+  var cache = CacheService.getScriptCache();
+  if (cache.get('liveChecked')) return;
+  cache.put('liveChecked', '1', 60);
+  var props = PropertiesService.getScriptProperties();
+  var c = gh_('get', '/commits?path=content.json&per_page=1&sha=' + branch_());
+  if (!c.length || c[0].sha === props.getProperty('LIVE_SHA')) return;
+  var live = JSON.parse(fileAt_('content.json', c[0].sha));
+  var sh = sheet_(SHEET_VERSIONS);
+  var latest = sh.getLastRow() > 1 ? sh.getRange(sh.getLastRow(), 5).getValue() : '';
+  if (!latest || JSON.stringify(JSON.parse(latest)) !== JSON.stringify(live)) {
+    appendVersion_(live, 'Imported from the live site (changed outside the editor)');
+  }
+  props.setProperty('LIVE_SHA', c[0].sha);
+}
+
+function fileAt_(path, sha) {
+  var f = gh_('get', '/contents/' + path + '?ref=' + sha);
+  return Utilities.newBlob(Utilities.base64Decode(f.content.replace(/\n/g, ''))).getDataAsString('UTF-8');
 }
 
 /* ---------- one-time setup ---------- */

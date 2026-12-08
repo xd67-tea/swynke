@@ -45,6 +45,7 @@
     <input class="ed-note" id="edNote" placeholder="What changed? (optional)" aria-label="What changed">
     <button class="ed-btn" id="edMix" type="button">Problem mixes</button>
     <button class="ed-btn" id="edHist" type="button">History</button>
+    <button class="ed-btn" id="edLive" type="button">Live versions</button>
     <button class="ed-btn" id="edPreview" type="button" aria-pressed="false">Preview</button>
     <button class="ed-btn primary" id="edSave" type="button">Save</button>
     <button class="ed-btn publish" id="edPub" type="button">Publish…</button>
@@ -181,6 +182,44 @@
         }).getVersion(b.dataset.v);
       };
     });
+  };
+
+  // ---- live versions: preview the page as it was, and roll back
+  $('edLive').onclick = function () {
+    panel('<button class="ed-close" type="button" aria-label="Close">×</button><h4>Live versions</h4><p>Loading…</p>');
+    google.script.run.withFailureHandler(fail).withSuccessHandler(function (list) {
+      var rows = list.map(function (v) {
+        return '<div class="ed-v"><div>' + esc(v.time) + (v.live ? '<span class="ed-tag">live</span>' : '') +
+          '<small>' + esc(v.by) + ' · ' + esc(v.msg) + '</small></div><span>' +
+          '<button class="ed-btn" type="button" data-pv="' + esc(v.sha) + '">Preview</button> ' +
+          (v.live ? '' : '<button class="ed-btn" type="button" data-rb="' + esc(v.sha) + '" data-t="' + esc(v.time) + '">Roll back</button>') + '</span></div>';
+      }).join('');
+      panel('<button class="ed-close" type="button" aria-label="Close">×</button><h4>Live versions</h4><p>Every version of the page that has been live, newest first. Preview opens it in a new tab exactly as it looked. Roll back puts that version live again; nothing is lost, and the current version stays in this list.</p>' + rows);
+      Array.prototype.forEach.call($('edPanel').querySelectorAll('[data-pv]'), function (b) {
+        b.onclick = function () {
+          var w = window.open('', '_blank');
+          if (w) w.document.write('<p style="font:16px sans-serif;padding:24px">Loading that version…</p>');
+          google.script.run.withFailureHandler(function (e) { if (w) w.close(); fail(e); }).withSuccessHandler(function (html) {
+            if (!w) { fail('Your browser blocked the preview tab. Allow pop-ups for this page and try again.'); return; }
+            w.document.open(); w.document.write(html); w.document.close();
+          }).getLiveHtml(b.dataset.pv);
+        };
+      });
+      Array.prototype.forEach.call($('edPanel').querySelectorAll('[data-rb]'), function (b) {
+        b.onclick = function () {
+          panel('<h4>Roll back the live site?</h4><p>The site goes back to how it looked on ' + esc(b.dataset.t) + ', about a minute after you confirm. ' + (dirty ? 'Your unsaved edits on this page will be lost. ' : '') + 'The current version stays in Live versions, so you can roll forward again.</p>' +
+            '<div class="ed-actions"><button class="ed-btn" type="button" id="edNo">Cancel</button><button class="ed-btn publish" type="button" id="edRb">Roll back</button></div>');
+          $('edNo').onclick = closePanel;
+          $('edRb').onclick = function () {
+            closePanel(); busy = true; status('Rolling back…');
+            google.script.run.withFailureHandler(fail).withSuccessHandler(function (st) {
+              busy = false; S = st; saved = clone(S.content); mix = clone(S.content.__mixer); apply(saved); dirty = false;
+              status('<b>Rolled back.</b> The live site updates in about a minute.');
+            }).rollbackLive(b.dataset.rb);
+          };
+        };
+      });
+    }).listLive();
   };
 
   // ---- problem mixes
