@@ -37,6 +37,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--violet);outline-off
 .dark a:focus-visible,.dark button:focus-visible{outline-color:var(--spark)}
 .wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .band{padding-block:clamp(64px,9vw,120px)}
+.film{margin:clamp(32px,4vw,48px) 0 0}
+.film video{display:block;width:100%;aspect-ratio:16/9;border-radius:24px;background:var(--forest)}
+.film figcaption{margin-top:12px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--w700)}
 .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--violet)}
 .dark{color:var(--w50)}
 .dark .kicker{color:var(--w200)}
@@ -344,6 +347,7 @@ footer .lockup{color:var(--w50);height:34px}
 <h2 data-k="curious-02" id="h-cur">{{curious-02}}</h2></div>
 <p class="lede" data-k="curious-03">{{curious-03}}</p>
 </div>
+<figure class="film"><video controls playsinline preload="none" poster="media/swynke-intro-poster.jpg" width="1920" height="1080"><source src="media/swynke-intro.mp4" type="video/mp4"><track kind="captions" src="media/swynke-intro.vtt" srclang="en" label="English"></video><figcaption data-k="curious-film">{{curious-film}}</figcaption></figure>
 <div class="word">
 <div class="dict">
 <p class="hw" data-k="curious-04">{{curious-04}}</p>
