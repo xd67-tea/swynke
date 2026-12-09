@@ -100,8 +100,7 @@ async function load(){try{const r=await fetch('films.json',{cache:'no-store'});i
 function hero(){return `<section class="hero dark"><svg class="mark" viewBox="30 16 140 168" aria-hidden="true"><path d="M44 172 V80 L64 28 L92 60 H108 L136 28 L156 80 V172 Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/></svg>
  <div class="wrap" style="position:relative"><p class="kicker">Swynke Films</p><h1>Research on work, made plain.</h1>
  <p class="sub">Short films about what the evidence actually says, including the parts the headline missed.</p>
- <p class="lede">Each film is drawn in one continuous line and told by two voices: one serious, one holding the pen. Every film names the researchers and links the paper.</p>
- <p class="cap">Each film below is shown as a stretch of its line</p></div></section>`}
+</div></section>`}
 function intro(){return `<section class="band"><div class="wrap"><p class="kicker" style="margin-bottom:20px">Two series</p><div class="series">${(D.categories||[]).map(c=>`<div><h2>${esc(c.label)}</h2><p>${esc(c.purpose)}</p></div>`).join('')}</div>
  <div class="areas">${(D.areas||[]).map(a=>`<div><span class="k">${esc(a.practice)}</span><h3>${esc(a.label)}</h3></div>`).join('')}</div></div></section>`}
 function row(o){return `<${o.href?'a href="'+esc(o.href)+'"':'div'} class="row">
@@ -122,7 +121,7 @@ function library(){const xs=vis().filter(match),up=(D.upcoming||[]).filter(u=>(s
  if(up.length)h+=`<div class="rows">${up.map(cardUp).join('')}</div>`;
  if(!xs.length&&!up.length)h+=`<div class="empty">Nothing in this corner yet.</div>`;
  return h+`</div></section>`}
-function draw(){const q=document.activeElement?.id==='q';$('#app').innerHTML=hero()+intro()+library();const i=$('#q');i.addEventListener('input',e=>{st.q=e.target.value.toLowerCase().trim();draw()});if(q){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+function draw(){const q=document.activeElement?.id==='q';$('#app').innerHTML=hero()+library()+intro();const i=$('#q');i.addEventListener('input',e=>{st.q=e.target.value.toLowerCase().trim();draw()});if(q){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
 function seek(t){const v=$('#vid');if(v){v.currentTime=t;v.play()}}
 function insight(id,f){const x=(D.insights||[]).find(i=>i.id===id);if(!x||(!TEAM&&x.status!=='published')){$('#app').innerHTML='<section class="band"><div class="wrap"><div class="empty">Not found. <a href="#/">Back to the films</a></div></div></section>';return}
  f=f||'long';const r=x.research||{},v=x[f]||{};
