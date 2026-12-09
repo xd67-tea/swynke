@@ -101,7 +101,7 @@ function hero(){return `<section class="hero dark"><svg class="mark" viewBox="30
  <div class="wrap" style="position:relative"><p class="kicker">Swynke Films</p><h1>Research on work, made plain.</h1>
  <p class="sub">Short films about what the evidence actually says, including the parts the headline missed.</p>
  <p class="lede">Each film is drawn in one continuous line and told by two voices: one serious, one holding the pen. Every film names the researchers and links the paper.</p>
- <p class="cap">Each film below is shown as its whole line, first frame to last</p></div></section>`}
+ <p class="cap">Each film below is shown as a stretch of its line</p></div></section>`}
 function intro(){return `<section class="band"><div class="wrap"><p class="kicker" style="margin-bottom:20px">Two series</p><div class="series">${(D.categories||[]).map(c=>`<div><h2>${esc(c.label)}</h2><p>${esc(c.purpose)}</p></div>`).join('')}</div>
  <div class="areas">${(D.areas||[]).map(a=>`<div><span class="k">${esc(a.practice)}</span><h3>${esc(a.label)}</h3></div>`).join('')}</div></div></section>`}
 function row(o){return `<${o.href?'a href="'+esc(o.href)+'"':'div'} class="row">
