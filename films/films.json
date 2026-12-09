@@ -1,0 +1,74 @@
+{
+ "site": {
+  "name": "Swynke Films",
+  "tagline": "Research on work, made plain.",
+  "editorial_credit": "Editorial direction: Tea @ Swynke.",
+  "contact": "cecelia@swynke.com.au",
+  "contact_label": "For more about Swynke"
+ },
+ "categories": [
+  {
+   "id": "emerging",
+   "label": "New research on work",
+   "short_label": "New research",
+   "purpose": "What is new in the evidence on work: recent peer-reviewed studies, and clearly flagged preprints, on technology and AI, hybrid work, wellbeing, organisational design and leading change."
+  },
+  {
+   "id": "classic",
+   "label": "Workplace myths, tested",
+   "short_label": "Myths tested",
+   "purpose": "Beliefs about work that everyone repeats, set against what the strongest evidence actually says. Traced to their source, or to the absence of one."
+  }
+ ],
+ "areas": [
+  {
+   "id": "experience",
+   "label": "What people go through at work",
+   "practice": "Culture & Experience"
+  },
+  {
+   "id": "technology",
+   "label": "When technology meets people",
+   "practice": "People & Technology"
+  },
+  {
+   "id": "organising",
+   "label": "How work is organised",
+   "practice": "Organisational Design"
+  },
+  {
+   "id": "change",
+   "label": "How change lands",
+   "practice": "Leading Transformation"
+  }
+ ],
+ "sources": {
+  "consensus": {
+   "label": "Consensus"
+  },
+  "openalex": {
+   "label": "OpenAlex"
+  },
+  "preprints": {
+   "label": "Preprint"
+  },
+  "jstor": {
+   "label": "JSTOR"
+  },
+  "bmj": {
+   "label": "BMJ"
+  }
+ },
+ "upcoming": [
+  {
+   "no": "01",
+   "title": "The hare, the tortoise and the autocomplete",
+   "category": "classic",
+   "area": "technology",
+   "research": "Becker, Rush, Barnes and Rein (METR), 2025. Preprint.",
+   "line": "Sixteen experienced developers felt faster with AI. The clock disagreed. What that gap says about how organisations judge new tools.",
+   "poster": "media/no01-poster.jpg"
+  }
+ ],
+ "insights": []
+}
